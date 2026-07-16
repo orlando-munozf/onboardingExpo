@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tribunal de Ética - Expo Chihuahua 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            dark: '#001f3f',
+                            medium: '#003366',
+                            light: '#005088',
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#FEF9E7',
+                        },
+                        orange: {
+                            DEFAULT: '#E67E22',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen font-sans text-slate-800 flex flex-col justify-between">
+
+    <!-- HEADER -->
+    <header class="bg-navy-dark text-white border-b-4 border-gold px-6 py-4 shadow-lg">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-gold p-2.5 rounded-lg text-navy-dark">
+                    <i class="fa-solid fa-scale-balanced text-2xl animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif text-xl font-bold tracking-wide">TRIBUNAL DE ÉTICA</h1>
+                    <p class="text-xs uppercase tracking-widest text-gold-light">Comité de Sostenibilidad y ESG 2026</p>
+                </div>
+            </div>
+            <div class="text-center md:text-right">
+                <span class="bg-navy-light text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">
+                    Bloque 4: Simulación de Dilemas y Cumplimiento
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full flex flex-col justify-center">
+
+        <!-- LOBBY SCREEN -->
+        <div id="lobbyScreen" class="bg-white p-8 rounded-2xl shadow-xl border border-slate-200 text-center max-w-xl mx-auto w-full transition-all duration-300">
+            <div class="w-20 h-20 bg-gold/10 text-gold rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fa-solid fa-gavel text-4xl"></i>
+            </div>
+            <h2 class="text-3xl font-serif font-bold text-navy-dark mb-4">El Comité de Integridad</h2>
+            <p class="text-slate-600 mb-6 text-sm leading-relaxed">
+                Bienvenidos a la dinámica del Tribunal de Ética. Su mesa o equipo actuará como el Comité de Gobernanza de Expo Chihuahua. Tendrán que emitir veredictos ante dilemas operativos reales fundamentándose en las 18 políticas de nuestro Sistema de Gestión.
+            </p>
+            
+            <div class="mb-6 text-left">
+                <label for="teamNameInput" class="block text-xs font-bold text-navy-medium mb-2 uppercase tracking-wide">Nombre del Comité / Número de Mesa:</label>
+                <input type="text" id="teamNameInput" placeholder="Ej. Mesa 3 - Guardianes de la Ética" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-gold focus:outline-none transition-all font-semibold text-lg text-navy-dark">
+            </div>
+
+            <button onclick="startTrial()" class="w-full py-4 bg-navy-medium hover:bg-navy-dark text-white text-lg font-bold rounded-xl shadow-md hover:shadow-xl transition-all uppercase tracking-wider">
+                Iniciar Juicio ⚖️
+            </button>
+        </div>
+
+        <!-- GAMEPLAY SCREEN -->
+        <div id="gameplayScreen" class="hidden transition-all duration-300 w-full">
+            
+            <!-- HUD -->
+            <div class="flex flex-col sm:flex-row justify-between items-center bg-white p-4 rounded-xl shadow-md mb-6 gap-4 border border-slate-200">
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <span id="displayTeamName" class="text-xs font-bold text-navy-dark uppercase tracking-wide bg-gold-light px-3 py-1.5 rounded-lg border border-gold/30">Mesa 1</span>
+                    <div class="bg-slate-100 h-3 rounded-full flex-grow sm:w-48 overflow-hidden border border-slate-200">
+                        <div id="progressBar" class="bg-gold h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <span id="progressText" class="text-xs font-bold text-slate-500 min-w-[70px]">Caso 1 de 5</span>
+                </div>
+                
+                <div class="flex gap-4 items-center justify-end w-full sm:w-auto">
+                    <div class="text-right">
+                        <span class="text-xs uppercase tracking-wider text-slate-400 font-bold block">Puntaje Acumulado</span>
+                        <span id="scoreCounter" class="text-2xl font-serif font-bold text-orange">0 pts</span>
+                    </div>
+                    <div class="h-8 w-px bg-slate-200"></div>
+                    <div class="text-right">
+                        <span class="text-xs uppercase tracking-wider text-slate-400 font-bold block">Veredictos Éticos</span>
+                        <span id="hitsCounter" class="text-2xl font-serif font-bold text-green-600">0/0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CASES INTERACTIVE PLACEHOLDER -->
+            <div id="trialCardContainer" class="w-full">
+                <!-- Dinámico -->
+            </div>
+
+        </div>
+
+        <!-- END OF TRIAL SCREEN -->
+        <div id="endScreen" class="hidden transition-all duration-300 bg-white p-8 rounded-2xl shadow-xl border border-slate-200 max-w-2xl mx-auto w-full text-center">
+            <div class="w-24 h-24 text-gold rounded-full flex items-center justify-center mx-auto mb-4" id="trophyContainer">
+                <i class="fa-solid fa-building-circle-check text-7xl"></i>
+            </div>
+            
+            <h2 class="text-3xl font-serif font-bold text-navy-dark" id="resultsTitle">Sesión Concluida</h2>
+            <p class="text-slate-500 mt-1 mb-6 text-sm" id="resultsSubtitle">Dictámenes registrados ante el SGC.</p>
+
+            <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto mb-8">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    <span class="text-xs uppercase tracking-wider text-slate-400 font-bold block">Puntaje</span>
+                    <span id="finalScore" class="text-3xl font-serif font-bold text-orange">0 pts</span>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    <span class="text-xs uppercase tracking-wider text-slate-400 font-bold block">Alineación ESG</span>
+                    <span id="finalAccuracy" class="text-3xl font-serif font-bold text-green-600">0%</span>
+                </div>
+            </div>
+
+            <!-- HISTORIAL DE RESPUESTAS -->
+            <div class="mb-8 text-left">
+                <h3 class="text-xs font-bold text-navy-medium mb-3 uppercase tracking-wider">Acuerdos del Tribunal:</h3>
+                <div id="casesTimeline" class="space-y-2 max-h-48 overflow-y-auto pr-2 custom-scrollbar">
+                    <!-- Dinámico -->
+                </div>
+            </div>
+
+            <!-- LEADERBOARD LOCAL -->
+            <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 mb-8 text-left">
+                <h3 class="text-xs font-bold text-navy-dark mb-4 uppercase tracking-wider flex justify-between items-center">
+                    <span>🏆 Registro Histórico de Comités</span>
+                    <button onclick="clearLeaderboard()" class="text-xs text-red-500 hover:text-red-700 transition-all font-semibold">Limpiar Tabla</button>
+                </h3>
+                <div id="leaderboardList" class="space-y-2">
+                    <!-- Dinámico -->
+                </div>
+            </div>
+
+            <div class="flex gap-4">
+                <button onclick="resetToLobby()" class="flex-1 py-3 border border-slate-300 text-slate-600 rounded-xl font-bold hover:bg-slate-50 transition-all uppercase text-xs tracking-wider">
+                    Registrar Otra Mesa 🔄
+                </button>
+            </div>
+        </div>
+
+        <!-- DILEMA VEREDICTO MODAL MODAL -->
+        <div id="veredictoModal" class="hidden fixed inset-0 bg-navy-dark/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl border-t-8 max-w-xl w-full p-6 md:p-8 flex flex-col justify-between" id="modalBorder">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span id="modalHeaderBadge" class="font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider"></span>
+                        <span id="modalScoreReward" class="text-xs font-bold"></span>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-navy-dark mb-4" id="modalTitle">Veredicto Emitido</h3>
+                    
+                    <div class="mb-6 p-4 rounded-lg text-justify text-sm text-slate-600 leading-relaxed bg-slate-50 border border-slate-100" id="modalVeredictText">
+                        <!-- Justificación del SGC -->
+                    </div>
+
+                    <div class="bg-gold-light p-4 rounded-lg border-l-4 border-gold">
+                        <span class="text-[10px] font-bold uppercase text-navy-medium block mb-1">Impacto del SGC & Documentación:</span>
+                        <p class="text-xs font-bold text-slate-700 flex items-center gap-1.5" id="modalPolicyReference">
+                            <i class="fa-solid fa-file-shield text-gold"></i>
+                        </p>
+                    </div>
+                </div>
+                <button onclick="closeVeredictoModal()" class="mt-6 py-3 w-full bg-navy-medium text-white rounded-xl font-bold hover:bg-navy-dark shadow-md transition-all uppercase tracking-wide text-xs flex items-center justify-center gap-2">
+                    Aceptar y Continuar <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy-dark text-slate-400 py-6 px-6 text-center text-xs mt-12 border-t border-navy-light">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>&copy; 2026 Centro de Convenciones y Exposiciones de Chihuahua. Todos los derechos reservados.</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-white transition-all">SGC Calidad</a>
+                <span class="text-navy-light">|</span>
+                <a href="#" class="hover:text-white transition-all">Onboarding ESG</a>
+                <span class="text-navy-light">|</span>
+                <a href="#" class="hover:text-white transition-all">Gobernanza Celular</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT GAME LOGIC -->
+    <script>
+        let teamName = "";
+        let score = 0;
+        let hits = 0;
+        let currentCaseIndex = 0;
+        let answersHistory = [];
+
+        // BASE DE DATOS DE LOS 5 DILEMAS ÉTICOS Y SOSTENIBLES
+        const dilemmas = [
+            {
+                id: 1,
+                axis: "Anticorrupción y Antisoborno",
+                title: "La Canasta de Fin de Año",
+                description: "Se aproxima la época de decembrina y la célula de Cadena de Suministro evalúa la renovación de los proveedores para el año siguiente. Un proveedor que compite por la cuenta de mantenimiento técnico del recinto envía una canasta navideña gourmet premium que contiene botellas de vino de alta gama y una tarjeta de regalo departamental de $5,000 MXN al líder del área. El líder decide repartir la canasta entre sus técnicos como incentivo argumentando que rechazarla sería descortés y dañaría la relación.",
+                options: [
+                    {
+                        key: "A",
+                        text: "Aceptar la canasta y distribuirla, ya que el proveedor trabaja bajo contrato vigente y es un incentivo válido para el staff operativo.",
+                        correct: false,
+                        reward: 0,
+                        feedback: "INCORRECTO. Esta decisión viola de forma grave la política anticorrupción. Recibir obsequios de valor de un proveedor en medio de una licitación o renovación compromete la neutralidad y transparencia del SGC."
+                    },
+                    {
+                        key: "B",
+                        text: "Rechazar y devolver de inmediato la canasta, adjuntando una carta oficial explicando nuestro Código de Ética y la política de obsequios.",
+                        correct: true,
+                        reward: 100,
+                        feedback: "¡EXCELENTE DECISIÓN ÉTICA! Esta es la vía correcta de actuación. Protege la imparcialidad del recinto ferial y evita cualquier tipo de sospecha o colusión en los comités de compras."
+                    },
+                    {
+                        key: "C",
+                        text: "Quedarse con el vino pero reportar la tarjeta departamental al área de control interno para que se archive como material promocional menor.",
+                        correct: false,
+                        reward: 30,
+                        feedback: "INSUFICIENTE. Aunque se intente mediar, recibir cualquier tipo de prebenda de valor (tarjetas o botellas premium) por parte de competidores activos está estrictamente prohibido en el Código de Ética."
+                    }
+                ],
+                policy: "Políticas de Combate a la Corrupción y Código de Ética (Documento de Control Nº 10 y 12)"
+            },
+            {
+                id: 2,
+                axis: "Conflicto de Intereses",
+                title: "El Banquete Familiar",
+                description: "Falta una semana para un evento masivo y el área de alimentos requiere de urgencia la contratación de un servicio especial de diseño y decoración floral. Una coordinadora logística recuerda que su hermano es dueño de una florería de gran prestigio en la ciudad. Sabiendo que el tiempo apremia, decide asignarle el servicio de forma directa a él sin registrar la relación en el sistema digital de compras para agilizar el montaje.",
+                options: [
+                    {
+                        key: "A",
+                        text: "Asignar el contrato directamente al hermano. Como ofrece precio y calidad preferencial y el tiempo apremia, se justifica por eficiencia de la célula.",
+                        correct: false,
+                        reward: 0,
+                        feedback: "INCORRECTO. Es una infracción directa a la política de Conflicto de Intereses. Omitir el parentesco para agilizar un trámite vulnera la transparencia del sistema de compras y la equidad."
+                    },
+                    {
+                        key: "B",
+                        text: "Dejar que el hermano participe, pero que la coordinadora de experiencias tome la decisión final de forma discreta para evitar fricciones.",
+                        correct: false,
+                        reward: 20,
+                        feedback: "INSUFICIENTE. El conflicto persiste si la persona involucrada mantiene la facultad o influencia para incidir en la toma de decisión o asignación del recurso."
+                    },
+                    {
+                        key: "C",
+                        text: "Declarar de inmediato la relación familiar por escrito y abstenerse de la votación, permitiendo que la célula de compras evalúe de forma abierta la terna de cotizaciones.",
+                        correct: true,
+                        reward: 100,
+                        feedback: "¡ACUERDO EN CONCORDANCIA CON EL SGC! Declarar con transparencia el parentesco es la vía formal. El hermano puede cotizar, pero el proceso de selección debe ser neutro y ajeno a la coordinadora."
+                    }
+                ],
+                policy: "Declaración de Conflicto de Intereses y Cadena de Suministro (Documento de Control Nº 11 y 16)"
+            },
+            {
+                id: 3,
+                axis: "Sostenibilidad e Inversión Social",
+                title: "Las Mermas de la Boda de Gala",
+                description: "Al finalizar un banquete masivo para 1,500 personas en la sala principal, el equipo de cocina recupera los restos de alimentos intactos que no se sirvieron de la línea de buffet. El supervisor técnico, cansado por la jornada de 14 horas, sugiere tirar los alimentos de forma directa al contenedor de basura general para evitar el llenado de bitácoras del SGC y el embalaje requerido por higiene para donaciones.",
+                options: [
+                    {
+                        key: "A",
+                        text: "Desechar los alimentos en el basurero general. El evento ya está completamente pagado por el cliente y el staff operativo no debe sobrecargarse de trabajo físico.",
+                        correct: false,
+                        reward: 0,
+                        feedback: "INCORRECTO. Atenta gravemente contra la Política de Sostenibilidad y el compromiso con la comunidad. El desecho de alimentos consumibles sin evaluar es una brecha operativa severa."
+                    },
+                    {
+                        key: "B",
+                        text: "Proceder al pesaje, empaque hermético e higiénico de las porciones intactas bajo estándares del Distintivo H, y coordinar de inmediato su donación a comedores sociales certificados.",
+                        correct: true,
+                        reward: 100,
+                        feedback: "¡EXCELENTE DICTAMEN DE SOSTENIBILIDAD! Esta acción cumple con la Política de Inversión Social y Sostenibilidad Operativa, reduciendo la huella de carbono y mermas mediante el ciclo PDCA."
+                    },
+                    {
+                        key: "C",
+                        text: "Permitir que los meseros eventuales se lleven la comida en bolsas de plástico de forma informal para no tener que registrar mermas en el sistema electrónico.",
+                        correct: false,
+                        reward: 40,
+                        feedback: "INSUFICIENTE. Repartir alimentos de forma desorganizada y sin protocolos sanitarios pone en riesgo la salud de los receptores y no aporta valor medible al programa de inversión social."
+                    }
+                ],
+                policy: "Política de Sostenibilidad, Inversión Social y Ciclo PDCA (Documento de Control Nº 14, 17 y 18)"
+            },
+            {
+                id: 4,
+                axis: "Cadena de Suministro Sostenible",
+                title: "Los Vasos de la Emergencia",
+                description: "Falta una hora para una convención gubernamental urgente y la célula gastronómica nota que el stock de vasos desechables compostables está agotado. El supervisor acude a la tienda de mayoreo más cercana y compra 2,000 vasos de plástico común no biodegradable porque son un 50% más económicos y resuelven el montaje al instante, omitiendo consultar el padrón de insumos verdes autorizados.",
+                options: [
+                    {
+                        key: "A",
+                        text: "Comprar los vasos de plástico común. Al ser una emergencia operativa de primera línea de atención, los criterios ecológicos quedan suspendidos provisionalmente.",
+                        correct: false,
+                        reward: 0,
+                        feedback: "INCORRECTO. El Sistema de Gestión de Calidad (SGC) exige coherencia en todos los procesos, incluso en compras de emergencia. El uso de plásticos de un solo uso atenta contra el recinto ferial sostenible."
+                    },
+                    {
+                        key: "B",
+                        text: "Adquirir opciones biodegradables certificadas de un proveedor autorizado del padrón, asumiendo un costo de hasta un 15% superior, y reportar la requisición para documentar el impacto de compras.",
+                        correct: true,
+                        reward: 100,
+                        feedback: "¡DECISIÓN ALINEADA A CRITERIOS ESG! Aunque el costo sea superior, la coherencia con la Política Ambiental y la Cadena de Suministro Sostenible preserva la licencia social del recinto."
+                    },
+                    {
+                        key: "C",
+                        text: "Comprar los vasos comunes, utilizarlos en el evento y después guardarlos en el almacén de lavandería para ver si el personal de limpieza puede reutilizarlos.",
+                        correct: false,
+                        reward: 30,
+                        feedback: "INSUFICIENTE. Reutilizar vasos desechables de plástico común no biodegradable no cumple con los estándares sanitarios del recinto y no mitiga el impacto de la compra errónea."
+                    }
+                ],
+                policy: "Criterios de Suministro Sustentable y Política Ambiental (Documento de Control Nº 15 y 16)"
+            },
+            {
+                id: 5,
+                axis: "Libertad de Asociación",
+                title: "La Reunión en Cafetería",
+                description: "Tres colaboradores del área de espacios y ambientes se encuentran reunidos en la cafetería del personal durante su hora de comida libre. Conversan sobre la posibilidad de organizarse para redactar una propuesta colectiva y presentarla a Capital Humano buscando mejorar las condiciones de ventilación del almacén de utilería. Un supervisor los observa y les ordena dispersarse de inmediato, señalando que las discusiones de organización están prohibidas dentro de las salas.",
+                options: [
+                    {
+                        key: "A",
+                        text: "Prohibir que los trabajadores discutan temas de organización o quejas colectivas dentro del recinto para evitar riesgos de agitación o huelgas.",
+                        correct: false,
+                        reward: 0,
+                        feedback: "INCORRECTO. Violaría flagrantemente la Política de Libertad de Asociación y la Ley Federal del Trabajo. Los colaboradores tienen el derecho legal a organizarse y dialogar."
+                    },
+                    {
+                        key: "B",
+                        text: "Garantizar y respetar el derecho de libre diálogo y organización pacífica de los trabajadores, promoviendo el canal institucional para recibir su propuesta de mejora con madurez directiva.",
+                        correct: true,
+                        reward: 100,
+                        feedback: "¡RESPETO TOTAL A DERECHOS HUMANOS LABORALES! Expo Chihuahua promueve una cultura de gobernanza participativa y respeto normativo de la relación laboral, de acuerdo al manual."
+                    },
+                    {
+                        key: "C",
+                        text: "Permitir la reunión pero solicitar al supervisor técnico de forma discreta que documente y registre los nombres de los participantes para mantener el monitoreo preventivo de riesgos.",
+                        correct: false,
+                        reward: 20,
+                        feedback: "INCORRECTO. Realizar listas de control de trabajadores organizados constituye una práctica antisindical indirecta que atenta contra el principio de debida diligencia de derechos humanos."
+                    }
+                ],
+                policy: "Garantías de Libertad de Asociación y Derechos Humanos Laborales (Documento de Control Nº 7 y 8)"
+            }
+        ];
+
+        function startTrial() {
+            const nameInput = document.getElementById('teamNameInput').value.trim();
+            if (nameInput === "") {
+                alert("Por favor, ingresa el nombre de tu Comité de Integridad o Mesa para llevar el control de la clasificación.");
+                return;
+            }
+            teamName = nameInput;
+            score = 0;
+            hits = 0;
+            currentCaseIndex = 0;
+            answersHistory = [];
+            
+            document.getElementById('displayTeamName').innerText = teamName;
+            document.getElementById('scoreCounter').innerText = "0 pts";
+            document.getElementById('hitsCounter').innerText = "0/5";
+            
+            document.getElementById('lobbyScreen').classList.add('hidden');
+            document.getElementById('gameplayScreen').classList.remove('hidden');
+            
+            renderDilemma();
+        }
+
+        function renderDilemma() {
+            const activeDilemma = dilemmas[currentCaseIndex];
+            const percentage = (currentCaseIndex / dilemmas.length) * 100;
+            
+            document.getElementById('progressBar').style.width = `${percentage}%`;
+            document.getElementById('progressText').innerText = `Caso ${currentCaseIndex + 1} de ${dilemmas.length}`;
+            
+            let optionsHtml = "";
+            activeDilemma.options.forEach(opt => {
+                optionsHtml += `
+                    <button onclick="submitVeredict('${opt.key}')" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-gold hover:bg-gold-light/40 transition-all flex gap-4 items-start active:translate-y-0.5">
+                        <span class="bg-navy-medium text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 font-serif">${opt.key}</span>
+                        <p class="text-xs text-slate-700 font-medium leading-relaxed">${opt.text}</p>
+                    </button>
+                `;
+            });
+
+            const cardHtml = `
+                <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-xl flex flex-col justify-between w-full">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-gold-light text-navy-medium border border-gold/30 font-bold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider">${activeDilemma.axis}</span>
+                            <span class="text-slate-400 text-xs font-bold uppercase">DILEMA ÉTICO 0${activeDilemma.id}</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-navy-dark mb-4">${activeDilemma.title}</h3>
+                        <p class="text-slate-600 leading-relaxed text-justify text-xs mb-6 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            ${activeDilemma.description}
+                        </p>
+                        <h4 class="text-xs font-bold text-navy-medium uppercase tracking-wide mb-3 flex items-center gap-1.5"><i class="fa-solid fa-list-check text-gold"></i> Dictaminen la Acción del Comité:</h4>
+                        <div class="space-y-3">
+                            ${optionsHtml}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('trialCardContainer').innerHTML = cardHtml;
+        }
+
+        function submitVeredict(selectedKey) {
+            const activeDilemma = dilemmas[currentCaseIndex];
+            const chosenOption = activeDilemma.options.find(opt => opt.key === selectedKey);
+            
+            score += chosenOption.reward;
+            if (chosenOption.correct) {
+                hits += 1;
+            }
+
+            answersHistory.push({
+                title: activeDilemma.title,
+                isCorrect: chosenOption.correct,
+                userAnswer: selectedKey,
+                reward: chosenOption.reward
+            });
+
+            // Configurar modal de veredicto
+            const modal = document.getElementById('veredictoModal');
+            const border = document.getElementById('modalBorder');
+            const badge = document.getElementById('modalHeaderBadge');
+            const rewardEl = document.getElementById('modalScoreReward');
+            const textEl = document.getElementById('modalVeredictText');
+            const policyEl = document.getElementById('modalPolicyReference');
+
+            if (chosenOption.correct) {
+                badge.innerText = "Dictamen Ético ✅";
+                badge.className = "font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider bg-green-100 text-green-700";
+                rewardEl.innerText = `+${chosenOption.reward} PTS`;
+                rewardEl.className = "text-xs font-bold text-green-600";
+                border.className = "bg-white rounded-2xl shadow-2xl border-t-8 border-green-500 max-w-xl w-full p-6 md:p-8 flex flex-col justify-between";
+            } else {
+                badge.innerText = "Dictamen Rechazado ❌";
+                badge.className = "font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider bg-red-100 text-red-700";
+                rewardEl.innerText = `+${chosenOption.reward} PTS`;
+                rewardEl.className = "text-xs font-bold text-red-600";
+                border.className = "bg-white rounded-2xl shadow-2xl border-t-8 border-red-500 max-w-xl w-full p-6 md:p-8 flex flex-col justify-between";
+            }
+
+            textEl.innerHTML = `<p>${chosenOption.feedback}</p>`;
+            policyEl.innerHTML = `<i class="fa-solid fa-file-shield text-gold"></i> ${activeDilemma.policy}`;
+
+            // Actualizar HUD
+            document.getElementById('scoreCounter').innerText = `${score} pts`;
+            document.getElementById('hitsCounter').innerText = `${hits}/5`;
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeVeredictoModal() {
+            document.getElementById('veredictoModal').classList.add('hidden');
+            advanceTrial();
+        }
+
+        function advanceTrial() {
+            if (currentCaseIndex < dilemmas.length - 1) {
+                currentCaseIndex++;
+                renderDilemma();
+            } else {
+                endTrial();
+            }
+        }
+
+        function endTrial() {
+            document.getElementById('gameplayScreen').classList.add('hidden');
+            document.getElementById('endScreen').classList.remove('hidden');
+            
+            document.getElementById('finalScore').innerText = `${score} pts`;
+            const accuracy = Math.round((hits / dilemmas.length) * 100);
+            document.getElementById('finalAccuracy').innerText = `${accuracy}%`;
+            
+            const trophyContainer = document.getElementById('trophyContainer');
+            const titleEl = document.getElementById('resultsTitle');
+            const subtitleEl = document.getElementById('resultsSubtitle');
+            
+            if (hits === 5) {
+                trophyContainer.innerHTML = '<i class="fa-solid fa-scale-balanced text-7xl text-amber-500 animate-bounce"></i>';
+                titleEl.innerText = "¡Magistrados de la Ética! 🏆";
+                subtitleEl.innerText = "Excelente deliberación. El Comité de Gobernanza muestra un apego inquebrantable a las políticas ESG.";
+            } else if (hits >= 3) {
+                trophyContainer.innerHTML = '<i class="fa-solid fa-gavel text-7xl text-slate-400"></i>';
+                titleEl.innerText = "Dictamen Favorable ⚖️";
+                subtitleEl.innerText = "Buen nivel de alineación al Código ético y Sistema de Gestión.";
+            } else {
+                trophyContainer.innerHTML = '<i class="fa-solid fa-circle-exclamation text-7xl text-red-500"></i>';
+                titleEl.innerText = "Revisión Requerida ⚠️";
+                subtitleEl.innerText = "Se requiere de una sesión de alineación del Código para blindar el cumplimiento legal.";
+            }
+            
+            let timelineHtml = "";
+            answersHistory.forEach((item, index) => {
+                const icon = item.isCorrect ? '<i class="fa-solid fa-circle-check text-green-500"></i>' : '<i class="fa-solid fa-circle-xmark text-red-500"></i>';
+                timelineHtml += `
+                    <div class="flex justify-between items-center bg-slate-50 p-3 rounded-lg border border-slate-100 text-xs">
+                        <span class="font-bold text-navy-dark">Dilema ${index+1}: ${item.title}</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[9px] uppercase font-bold text-slate-400">Voto ${item.userAnswer} (${item.reward} pts)</span>
+                            ${icon}
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('casesTimeline').innerHTML = timelineHtml;
+            
+            saveToLeaderboard();
+        }
+
+        function saveToLeaderboard() {
+            let leaderboard = JSON.parse(localStorage.getItem('trial_leaderboard')) || [];
+            
+            const existingIndex = leaderboard.findIndex(item => item.name === teamName);
+            if (existingIndex !== -1) {
+                leaderboard[existingIndex].score = score;
+                leaderboard[existingIndex].accuracy = Math.round((hits / dilemmas.length) * 100);
+            } else {
+                leaderboard.push({
+                    name: teamName,
+                    score: score,
+                    accuracy: Math.round((hits / dilemmas.length) * 100)
+                });
+            }
+            
+            leaderboard.sort((a, b) => b.score - a.score);
+            localStorage.setItem('trial_leaderboard', JSON.stringify(leaderboard));
+            
+            renderLeaderboard();
+        }
+
+        function renderLeaderboard() {
+            const leaderboard = JSON.parse(localStorage.getItem('trial_leaderboard')) || [];
+            let listHtml = "";
+            
+            if (leaderboard.length === 0) {
+                listHtml = `<p class="text-xs text-slate-400 text-center italic py-2">Ningún Comité registrado aún.</p>`;
+            } else {
+                leaderboard.forEach((item, index) => {
+                    let medal = "";
+                    if (index === 0) medal = "🥇 ";
+                    else if (index === 1) medal = "🥈 ";
+                    else if (index === 2) medal = "🥉 ";
+                    else medal = `${index + 1}. `;
+                    
+                    listHtml += `
+                        <div class="flex justify-between items-center text-xs py-2 border-b border-slate-200">
+                            <span class="font-bold text-navy-dark">${medal}${item.name}</span>
+                            <div class="flex gap-4 font-bold text-slate-500">
+                                <span>${item.accuracy}% Alin.</span>
+                                <span class="text-orange">${item.score} pts</span>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            document.getElementById('leaderboardList').innerHTML = listHtml;
+        }
+
+        function clearLeaderboard() {
+            localStorage.removeItem('trial_leaderboard');
+            renderLeaderboard();
+        }
+
+        function resetToLobby() {
+            document.getElementById('teamNameInput').value = "";
+            document.getElementById('endScreen').classList.add('hidden');
+            document.getElementById('lobbyScreen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

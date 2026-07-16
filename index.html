@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expo Chihuahua 2026 - Dinámicas de Inducción</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { dark: '#001f3f', medium: '#003366', light: '#005088' },
+                        gold: { DEFAULT: '#D4AF37', light: '#FEF9E7' },
+                        orange: { DEFAULT: '#E67E22' }
+                    },
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        title: ['Poppins', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-100 min-h-screen font-sans text-slate-800 flex flex-col">
+
+    <header class="bg-navy-dark text-white px-6 py-6 shadow-lg relative overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.06] bg-[radial-gradient(circle_at_20%_20%,white,transparent_35%),radial-gradient(circle_at_80%_60%,white,transparent_30%)]"></div>
+        <div class="max-w-5xl mx-auto relative flex flex-col items-center text-center gap-2">
+            <span class="text-xs uppercase tracking-[0.3em] text-gold font-bold">Inducción y Onboarding</span>
+            <h1 class="font-title text-3xl md:text-4xl font-bold tracking-wide">EXPO CHIHUAHUA 2026</h1>
+            <p class="text-slate-300 text-sm max-w-md">Elige la dinámica interactiva con la que va a trabajar tu mesa.</p>
+        </div>
+    </header>
+
+    <main class="flex-grow w-full max-w-5xl mx-auto px-4 py-12 flex flex-col justify-center">
+        <div class="grid md:grid-cols-2 gap-6">
+
+            <a href="cazadores.html" class="group bg-white rounded-2xl shadow-xl border border-slate-200 p-8 flex flex-col gap-4 hover:border-orange hover:-translate-y-1 transition-all duration-300">
+                <div class="w-16 h-16 bg-orange/10 text-orange rounded-full flex items-center justify-center">
+                    <i class="fa-solid fa-gamepad text-2xl"></i>
+                </div>
+                <div>
+                    <span class="text-[10px] uppercase tracking-widest text-orange font-bold">Bloque 3 y 4</span>
+                    <h2 class="font-title text-xl font-bold text-navy-dark mt-1">Cazadores de Mitos</h2>
+                </div>
+                <p class="text-sm text-slate-500 leading-relaxed flex-grow">
+                    Rally de 7 casos por equipos para poner a prueba lo que saben del Sistema de Gestión de Calidad. Puntaje en vivo y tabla de posiciones.
+                </p>
+                <span class="text-sm font-bold text-orange flex items-center gap-2 group-hover:gap-3 transition-all">
+                    Entrar a la dinámica <i class="fa-solid fa-arrow-right"></i>
+                </span>
+            </a>
+
+            <a href="tribunal.html" class="group bg-white rounded-2xl shadow-xl border border-slate-200 p-8 flex flex-col gap-4 hover:border-gold hover:-translate-y-1 transition-all duration-300">
+                <div class="w-16 h-16 bg-gold/10 text-gold rounded-full flex items-center justify-center">
+                    <i class="fa-solid fa-scale-balanced text-2xl"></i>
+                </div>
+                <div>
+                    <span class="text-[10px] uppercase tracking-widest text-navy-medium font-bold">Bloque 4</span>
+                    <h2 class="font-serif text-xl font-bold text-navy-dark mt-1">Tribunal de Ética</h2>
+                </div>
+                <p class="text-sm text-slate-500 leading-relaxed flex-grow">
+                    Simulación de 5 dilemas de cumplimiento y ESG. Cada mesa actúa como Comité de Gobernanza y emite veredictos fundamentados.
+                </p>
+                <span class="text-sm font-bold text-navy-medium flex items-center gap-2 group-hover:gap-3 transition-all">
+                    Entrar a la dinámica <i class="fa-solid fa-arrow-right"></i>
+                </span>
+            </a>
+
+        </div>
+    </main>
+
+    <footer class="text-center text-xs text-slate-400 py-6">
+        Expo Chihuahua 2026 · Dinámicas de inducción
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cazadores de Mitos - Expo Chihuahua 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            dark: '#001f3f',
+                            medium: '#003366',
+                            light: '#005088',
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#FEF9E7',
+                        },
+                        orange: {
+                            DEFAULT: '#E67E22',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        title: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .preserve-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen font-sans text-slate-800 flex flex-col justify-between">
+
+    <!-- HEADER -->
+    <header class="bg-navy-dark text-white border-b-4 border-orange px-6 py-4 shadow-lg">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-orange p-2.5 rounded-lg text-white">
+                    <i class="fa-solid fa-graduation-cap text-2xl animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="font-title text-xl font-bold tracking-wide">EXPO CHIHUAHUA</h1>
+                    <p class="text-xs uppercase tracking-widest text-gold font-bold">Inducción y Onboarding 2026</p>
+                </div>
+            </div>
+            <div class="text-center md:text-right">
+                <span class="bg-navy-light text-white text-xs font-bold px-4 py-2 rounded-full uppercase tracking-wider">
+                    Bloque 3 y 4: Dinámica "Cazadores de Mitos"
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full flex flex-col justify-center">
+
+        <!-- LOBBY SCREEN (PANTALLA DE REGISTRO) -->
+        <div id="lobbyScreen" class="bg-white p-8 rounded-2xl shadow-xl border border-slate-200 text-center max-w-xl mx-auto w-full transition-all duration-300">
+            <div class="w-20 h-20 bg-orange/10 text-orange rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fa-solid fa-gamepad text-4xl animate-bounce"></i>
+            </div>
+            <h2 class="text-3xl font-title font-bold text-navy-dark mb-4">Cazadores de Mitos</h2>
+            <p class="text-slate-600 mb-6 text-sm leading-relaxed">
+                Bienvenidos a la dinámica interactiva de las políticas corporativas. Registren su equipo o número de mesa para acumular puntos y competir por el primer lugar en tiempo real.
+            </p>
+            
+            <div class="mb-6 text-left">
+                <label for="teamNameInput" class="block text-xs font-bold text-navy-medium mb-2 uppercase tracking-wide">Nombre del Equipo / Número de Mesa:</label>
+                <input type="text" id="teamNameInput" placeholder="Ej. Mesa 4 - Guardianes de la Calidad" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-orange focus:outline-none transition-all font-semibold text-lg text-navy-dark">
+            </div>
+
+            <button onclick="startGame()" class="w-full py-4 bg-navy-medium hover:bg-navy-dark text-white text-lg font-bold rounded-xl shadow-md hover:shadow-xl transition-all uppercase tracking-wider">
+                Iniciar Juego 🚀
+            </button>
+        </div>
+
+        <!-- GAMEPLAY SCREEN (PANTALLA DE JUEGO) -->
+        <div id="gameplayScreen" class="hidden transition-all duration-300 w-full">
+            
+            <!-- DASHBOARD DE PUNTOS Y CONTROL -->
+            <div class="flex flex-col sm:flex-row justify-between items-center bg-white p-4 rounded-xl shadow-md mb-6 gap-4 border border-slate-200">
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <span id="displayTeamName" class="text-xs font-bold text-navy-dark uppercase tracking-wide bg-gold-light px-3 py-1.5 rounded-lg border border-gold/30">Mesa 1</span>
+                    <div class="bg-slate-100 h-3 rounded-full flex-grow sm:w-48 overflow-hidden border border-slate-200">
+                        <div id="progressBar" class="bg-orange h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <span id="progressText" class="text-xs font-bold text-slate-500 min-w-[70px]">Caso 1 de 7</span>
+                </div>
+                
+                <div class="flex gap-4 items-center justify-end w-full sm:w-auto">
+                    <div class="text-right">
+                        <span class="text-xs uppercase tracking-wider text-slate-400 font-bold block">Puntaje Actual</span>
+                        <span id="scoreCounter" class="text-2xl font-title font-bold text-orange">0 pts</span>
+                    </div>
+                    <div class="h-8 w-px bg-slate-200"></div>
+                    <div class="text-right">
+                        <span class="text-xs uppercase tracking-wider text-slate-400 font-bold block">Aciertos</span>
+                        <span id="hitsCounter" class="text-2xl font-title font-bold text-green-600">0/0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTAINER DEL CONTENIDO DEL CASO -->
+            <div class="relative w-full min-h-[480px] perspective-1000" id="gameCardContainer">
+                <!-- Se inserta dinámicamente mediante JS -->
+            </div>
+
+        </div>
+
+        <!-- END GAME SCREEN (PANTALLA DE RESULTADOS) -->
+        <div id="endScreen" class="hidden transition-all duration-300 bg-white p-8 rounded-2xl shadow-xl border border-slate-200 max-w-2xl mx-auto w-full text-center">
+            <div class="w-24 h-24 text-orange rounded-full flex items-center justify-center mx-auto mb-4" id="trophyContainer">
+                <i class="fa-solid fa-trophy text-7xl animate-bounce"></i>
+            </div>
+            
+            <h2 class="text-3xl font-title font-bold text-navy-dark" id="resultsTitle">¡Rally Finalizado!</h2>
+            <p class="text-slate-500 mt-1 mb-6 text-sm" id="resultsSubtitle">Excelente desempeño, equipo.</p>
+
+            <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto mb-8">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    <span class="text-xs uppercase tracking-wider text-slate-400 font-bold block">Puntuación</span>
+                    <span id="finalScore" class="text-3xl font-title font-bold text-orange">0 pts</span>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    <span class="text-xs uppercase tracking-wider text-slate-400 font-bold block">Efectividad</span>
+                    <span id="finalAccuracy" class="text-3xl font-title font-bold text-green-600">0%</span>
+                </div>
+            </div>
+
+            <!-- HISTORIAL DE RESPUESTAS -->
+            <div class="mb-8 text-left">
+                <h3 class="text-xs font-bold text-navy-medium mb-3 uppercase tracking-wider">Historial del Rally:</h3>
+                <div id="casesTimeline" class="space-y-2 max-h-48 overflow-y-auto pr-2 custom-scrollbar">
+                    <!-- Dinámico -->
+                </div>
+            </div>
+
+            <!-- LEADERBOARD / REGISTRO DE MESAS -->
+            <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 mb-8 text-left">
+                <h3 class="text-xs font-bold text-navy-dark mb-4 uppercase tracking-wider flex justify-between items-center">
+                    <span>🏆 Clasificación de Mesas de Inducción</span>
+                    <button onclick="clearLeaderboard()" class="text-xs text-red-500 hover:text-red-700 transition-all font-semibold">Limpiar Tabla</button>
+                </h3>
+                <div id="leaderboardList" class="space-y-2">
+                    <!-- Dinámico -->
+                </div>
+            </div>
+
+            <div class="flex gap-4">
+                <button onclick="resetToLobby()" class="flex-1 py-3 border border-slate-300 text-slate-600 rounded-xl font-bold hover:bg-slate-50 transition-all uppercase text-xs tracking-wider">
+                    Registrar Otra Mesa 🔄
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy-dark text-slate-400 py-6 px-6 text-center text-xs mt-12 border-t border-navy-light">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>&copy; 2026 Centro de Convenciones y Exposiciones de Chihuahua. Todos los derechos reservados.</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-white transition-all">SGC Calidad</a>
+                <span class="text-navy-light">|</span>
+                <a href="#" class="hover:text-white transition-all">Onboarding ESG</a>
+                <span class="text-navy-light">|</span>
+                <a href="#" class="hover:text-white transition-all">Gobernanza Celular</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT GAME LOGIC -->
+    <script>
+        let teamName = "";
+        let score = 0;
+        let hits = 0;
+        let currentCaseIndex = 0;
+        let answersHistory = [];
+
+        // BASE DE DATOS DE LOS 7 CASOS DE EVALUACIÓN
+        const cases = [
+            {
+                id: 1,
+                axis: "Confidencialidad",
+                title: "El 'Check-In' en Redes Sociales",
+                description: "Un técnico de la célula de Tecnología e Innovación se encuentra realizando las pruebas de audio y el soundcheck de una convención corporativa de una marca internacional confidencial. Emocionado por el diseño de las pantallas y el montaje, toma una fotografía donde se muestra el logotipo del cliente y parte de la presentación de su nuevo producto, posteándolo en sus historias de Instagram con el texto: 'Montando el evento del año en mi casa, Expo Chihuahua'. El colaborador argumenta que es una buena acción de branding.",
+                premise: "\"Este comportamiento está permitido porque promueve el orgullo de pertenencia y es publicidad gratuita para el recinto.\"",
+                correctAnswer: "mito",
+                verdict: "MITO ❌",
+                verdictColorClass: "border-red-500",
+                verdictBgClass: "bg-red-50 text-red-700",
+                resolution: "Es una violación directa a la <strong>Política de Confidencialidad</strong> de Expo Chihuahua. Se prohíbe explícitamente revelar, fotografiar o compartir públicamente cualquier detalle de los eventos, montajes o planos de marcas activas sin autorización escrita del cliente.",
+                doc: "Política de Confidencialidad (Documento de Control Nº 5)"
+            },
+            {
+                id: 2,
+                axis: "Gastos y Viáticos",
+                title: "El Uber del Embajador Comercial",
+                description: "Un ejecutivo de la célula de Embajadores Comerciales viaja a la CDMX para cerrar la contratación de un congreso de alto impacto. Al término de la cena de negociación, decide pedir un servicio de transporte premium de plataforma (Uber Black o similar) argumentando que el prestigio y estatus de Expo Chihuahua debe reflejarse en todo momento. Al regresar a Chihuahua, ingresa la factura para su reembolso completo.",
+                premise: "\"Compras debe autorizar el reembolso total del transporte premium ya que se trataba de una cuenta clave de alta rentabilidad.\"",
+                correctAnswer: "mito",
+                verdict: "MITO ❌",
+                verdictColorClass: "border-red-500",
+                verdictBgClass: "bg-red-50 text-red-700",
+                resolution: "De acuerdo con la <strong>Política de Gastos y Viaje</strong>, todos los colaboradores deben apegarse a los límites y tabuladores estándar autorizados en el manual. Los servicios de transportación premium requieren autorización previa de la Dirección General para proceder a su reembolso.",
+                doc: "Política de Gastos y Viaje (Documento de Control Nº 6)"
+            },
+            {
+                id: 3,
+                axis: "Reglamento Laboral",
+                title: "La Célula no se Detiene",
+                description: "Un supervisor técnico del área de montajes recibe un reporte a las 9:00 PM: el cliente de la sala principal solicita un remontaje inmediato de mobiliario para el evento de la mañana siguiente. La estructura de modelo celular establece la adaptabilidad y el enfoque de servicio excepcional, coordinando la solución de inmediato y registrando posteriormente las horas acumuladas para su respectiva compensación legal.",
+                premise: "\"Esta disposición es real ya que el modelo celular fomenta la autonomía responsable y adaptabilidad para salvaguardar el evento del cliente, compensando el tiempo extraordinario.\"",
+                correctAnswer: "realidad",
+                verdict: "REALIDAD ✅",
+                verdictColorClass: "border-green-500",
+                verdictBgClass: "bg-green-50 text-green-700",
+                resolution: "El <strong>Modelo Celular</strong> y el <strong>Reglamento Interior de Trabajo</strong> establecen la adaptabilidad y la orientación al cliente como pilares. Ante solicitudes extraordinarias, las células deben coordinar la solución inmediata para garantizar el evento del cliente, procediendo al registro y compensación posterior de las horas.",
+                doc: "Estructura Organizacional y Reglamento de Trabajo (Documento de Control Nº 1 y 2)"
+            },
+            {
+                id: 4,
+                axis: "Libertad de Asociación",
+                title: "La Reunión en el Pasillo",
+                description: "Un supervisor técnico nota que tres de sus colaboradores operativos de mantenimiento están conversando en el pasillo de acceso sobre la organización de una propuesta colectiva que planean presentar a Capital Humano, relacionada con mejorar las condiciones de ventilación de la cocina. El supervisor interrumpe la plática argumentando que las reuniones colectivas de carácter sindical están prohibidas dentro del recinto.",
+                premise: "\"El supervisor tiene la facultad legal de prohibir discusiones colectivas sobre organización de los trabajadores dentro de las instalaciones feriales.\"",
+                correctAnswer: "mito",
+                verdict: "MITO ❌",
+                verdictColorClass: "border-red-500",
+                verdictBgClass: "bg-red-50 text-red-700",
+                resolution: "Nuestra <strong>Política de Libertad de Asociación</strong> y la normatividad federal garantizan el derecho de los trabajadores a reunirse de forma libre y respetuosa para organizarse. El recinto promueve una cultura de diálogo abierto y constructivo, prohibiendo represalias.",
+                doc: "Garantías de Libertad de Asociación (Documento de Control Nº 7)"
+            },
+            {
+                id: 5,
+                axis: "Suministro Sostenible",
+                title: "El Montaje de Emergencia",
+                description: "Faltan dos horas para la inauguración de una feria internacional y un técnico nota que se agotó la cinta adhesiva de doble cara para fijar la alfombra del pasillo. Con el tiempo encima, acude de inmediato a la ferretería más cercana y compra 20 rollos con su propio dinero para reembolsarlo después, omitiendo verificar si el proveedor está registrado en el padrón de compras sustentables.",
+                premise: "\"Las compras de emergencia de materiales menores quedan exentas de la evaluación de impacto ecológico y de la cadena de suministro sostenible.\"",
+                correctAnswer: "mito",
+                verdict: "MITO ❌",
+                verdictColorClass: "border-red-500",
+                verdictBgClass: "bg-red-50 text-red-700",
+                resolution: "De acuerdo con nuestra <strong>Política de Cadena de Suministro Sostenible</strong>, todas las adquisiciones, incluso las de emergencia de insumos menores, deben registrarse y pasar por los controles ágiles de la célula para validar que cumplan con criterios sustentables.",
+                doc: "Criterios de Suministro Sustentable (Documento de Control Nº 16)"
+            },
+            {
+                id: 6,
+                axis: "Código de Ética",
+                title: "El Regalo del Comité Organizador",
+                description: "El comité de una gran exposición nacional queda tan conforme con el soporte brindado por el Líder de TI que decide regalarle una tableta electrónica premium como agradecimiento. El colaborador la acepta bajo el argumento de que el evento ya concluyó y el regalo es un reconocimiento legítimo, sin relación alguna con futuras licitaciones o contratos.",
+                premise: "\"Los regalos de agradecimiento de valor considerable entregados por los clientes al finalizar un evento son permitidos si no están ligados a una licitación futura.\"",
+                correctAnswer: "mito",
+                verdict: "MITO ❌",
+                verdictColorClass: "border-red-500",
+                verdictBgClass: "bg-red-50 text-red-700",
+                resolution: "Nuestro <strong>Código de Ética</strong> prohíbe terminantemente la aceptación de regalos, obsequios o beneficios de valor económico de clientes o proveedores activos. Cualquier artículo promocional menor o atención debe ser reportado transparentemente.",
+                doc: "Anticorrupción y Código de Ética (Documento de Control Nº 10 y 12)"
+            },
+            {
+                id: 7,
+                axis: "Gestión Ambiental",
+                title: "El Tratamiento de Residuos Gastronómicos",
+                description: "Al finalizar un banquete masivo de 1,200 comensales, el equipo de cocina recupera los restos de alimentos intactos que no se sirvieron de la línea de buffet. El manual operativo de Sostenibilidad establece el pesaje inmediato del descamoche y el empaque higiénico del excedente para su posterior canalización a comedores sociales certificados, reduciendo el desperdicio.",
+                premise: "\"Esta disposición es obligatoria y real en Expo Chihuahua, ya que el ciclo PDCA se aplica para controlar la huella de carbono y el impacto ecológico de nuestra merma alimentaria.\"",
+                correctAnswer: "realidad",
+                verdict: "REALIDAD ✅",
+                verdictColorClass: "border-green-500",
+                verdictBgClass: "bg-green-50 text-green-700",
+                resolution: "Es una Realidad. En Expo Chihuahua, la <strong>Política de Sostenibilidad</strong> y el ciclo de mejora continua dictan el tratamiento riguroso de mermas. Todo alimento apto para consumo es empaquetado bajo normas de higiene y entregado a instituciones sociales asociadas.",
+                doc: "Política de Sostenibilidad y Medio Ambiente (Documento de Control Nº 14 y 15)"
+            }
+        ];
+
+        function startGame() {
+            const nameInput = document.getElementById('teamNameInput').value.trim();
+            if (nameInput === "") {
+                alert("Por favor, ingresa el nombre de tu equipo o el número de mesa para comenzar la dinámica.");
+                return;
+            }
+            teamName = nameInput;
+            score = 0;
+            hits = 0;
+            currentCaseIndex = 0;
+            answersHistory = [];
+            
+            document.getElementById('displayTeamName').innerText = teamName;
+            document.getElementById('scoreCounter').innerText = "0 pts";
+            document.getElementById('hitsCounter').innerText = "0/7";
+            
+            document.getElementById('lobbyScreen').classList.add('hidden');
+            document.getElementById('gameplayScreen').classList.remove('hidden');
+            
+            renderCase();
+        }
+
+        function renderCase() {
+            const activeCase = cases[currentCaseIndex];
+            const percentage = (currentCaseIndex / cases.length) * 100;
+            
+            document.getElementById('progressBar').style.width = `${percentage}%`;
+            document.getElementById('progressText').innerText = `Caso ${currentCaseIndex + 1} de ${cases.length}`;
+            
+            // Renderizamos la estructura 3D híbrida súper resistente
+            const cardHtml = `
+                <div class="relative w-full h-[540px] perspective-1000" id="cardOuterContainer">
+                    <div id="caseCardInner" class="w-full h-full relative transition-transform duration-700 preserve-3d">
+                        
+                        <!-- LADO FRONTAL (EL DILEMA) -->
+                        <div id="cardFrontEl" class="absolute inset-0 w-full h-full backface-hidden bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-xl flex flex-col justify-between transition-all duration-300">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="bg-gold-light text-orange font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">${activeCase.axis}</span>
+                                    <span class="text-slate-400 text-xs font-bold uppercase">Caso 0${activeCase.id}</span>
+                                </div>
+                                <h3 class="font-title text-xl font-bold text-navy-dark mb-3">${activeCase.title}</h3>
+                                <p class="text-slate-600 leading-relaxed text-justify text-sm mb-5">
+                                    ${activeCase.description}
+                                </p>
+                                <div class="bg-gold-light border-l-4 border-gold p-4 rounded-r-lg">
+                                    <p class="text-xs text-navy-light font-bold uppercase tracking-wider mb-1">La Premisa a Evaluar:</p>
+                                    <p class="text-sm text-slate-700 italic font-medium">${activeCase.premise}</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 mt-4">
+                                <button onclick="submitAnswer('mito')" class="flex-1 py-3.5 bg-red-500 hover:bg-red-600 active:translate-y-0.5 text-white rounded-xl font-bold transition-all shadow-md hover:shadow-lg uppercase tracking-wide text-xs">
+                                    ❌ Es un Mito
+                                </button>
+                                <button onclick="submitAnswer('realidad')" class="flex-1 py-3.5 bg-green-600 hover:bg-green-700 active:translate-y-0.5 text-white rounded-xl font-bold transition-all shadow-md hover:shadow-lg uppercase tracking-wide text-xs">
+                                    ✅ Es Realidad
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- LADO TRASERO (VEREDICTO) -->
+                        <div id="cardBackEl" class="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-slate-50 p-6 md:p-8 rounded-2xl border-t-8 ${activeCase.verdictColorClass} border-x border-b border-slate-200 shadow-xl flex flex-col justify-between transition-all duration-300 opacity-0 pointer-events-none">
+                            <div>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="${activeCase.verdictBgClass} font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider">VEREDICTO: ${activeCase.verdict}</span>
+                                    <div id="feedbackPill" class="text-xs font-bold uppercase tracking-wide px-3 py-1.5 rounded-full"></div>
+                                </div>
+                                <h4 class="font-title text-lg font-bold text-navy-dark mb-2">Resolución Normativa:</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed text-justify mb-4">
+                                    ${activeCase.resolution}
+                                </p>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <span class="text-[10px] font-bold uppercase text-slate-400 block mb-1">Documento Oficial de Soporte (SGC):</span>
+                                    <p class="text-xs text-navy-medium font-bold flex items-center gap-1.5">
+                                        <i class="fa-solid fa-file-shield text-gold"></i> ${activeCase.doc}
+                                    </p>
+                                </div>
+                            </div>
+                            <button onclick="advanceCase()" class="mt-4 py-3.5 w-full bg-navy-medium text-white rounded-xl font-bold hover:bg-navy-dark active:translate-y-0.5 shadow-md transition-all uppercase tracking-wide text-xs flex items-center justify-center gap-2">
+                                Siguiente Caso <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('gameCardContainer').innerHTML = cardHtml;
+        }
+
+        function submitAnswer(userAnswer) {
+            const activeCase = cases[currentCaseIndex];
+            const isCorrect = (userAnswer === activeCase.correctAnswer);
+            const feedbackPill = document.getElementById('feedbackPill');
+            
+            if (isCorrect) {
+                score += 100;
+                hits += 1;
+                feedbackPill.innerText = "¡CORRECTO! 🎯";
+                feedbackPill.className = "text-xs font-bold uppercase tracking-wide px-3 py-1.5 rounded-full bg-green-100 text-green-700 flex items-center gap-1";
+                feedbackPill.innerHTML = '<i class="fa-solid fa-circle-check"></i> +100 PTS';
+            } else {
+                feedbackPill.innerText = "¡INCORRECTO! ❌";
+                feedbackPill.className = "text-xs font-bold uppercase tracking-wide px-3 py-1.5 rounded-full bg-red-100 text-red-700 flex items-center gap-1";
+                feedbackPill.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> 0 PTS';
+            }
+            
+            answersHistory.push({
+                title: activeCase.title,
+                isCorrect: isCorrect,
+                correctAnswer: activeCase.correctAnswer,
+                userAnswer: userAnswer
+            });
+            
+            // Actualizar HUD
+            document.getElementById('scoreCounter').innerText = `${score} pts`;
+            document.getElementById('hitsCounter').innerText = `${hits}/7`;
+            
+            // EJECUTAMOS LA TRANSICIÓN 3D HÍBRIDA BULLETPROOF
+            const inner = document.getElementById('caseCardInner');
+            const front = document.getElementById('cardFrontEl');
+            const back = document.getElementById('cardBackEl');
+            
+            inner.classList.add('rotate-y-180');
+            
+            // Ocultamos el frente para evitar z-index bugs y mostramos el reverso de manera segura
+            front.classList.add('opacity-0', 'pointer-events-none');
+            back.classList.remove('opacity-0', 'pointer-events-none');
+        }
+
+        function advanceCase() {
+            if (currentCaseIndex < cases.length - 1) {
+                currentCaseIndex++;
+                renderCase();
+            } else {
+                endGame();
+            }
+        }
+
+        function endGame() {
+            document.getElementById('gameplayScreen').classList.add('hidden');
+            document.getElementById('endScreen').classList.remove('hidden');
+            
+            document.getElementById('finalScore').innerText = `${score} pts`;
+            const accuracy = Math.round((hits / cases.length) * 100);
+            document.getElementById('finalAccuracy').innerText = `${accuracy}%`;
+            
+            const trophyContainer = document.getElementById('trophyContainer');
+            const titleEl = document.getElementById('resultsTitle');
+            const subtitleEl = document.getElementById('resultsSubtitle');
+            
+            if (hits === 7) {
+                trophyContainer.innerHTML = '<i class="fa-solid fa-trophy text-7xl text-amber-500 animate-bounce"></i>';
+                titleEl.innerText = "¡Puntuación Perfecta! 🏆";
+                subtitleEl.innerText = "Sencillamente impecable. Tu mesa de inducción tiene un dominio excelente del Sistema de Gestión de Calidad.";
+            } else if (hits >= 5) {
+                trophyContainer.innerHTML = '<i class="fa-solid fa-medal text-7xl text-slate-400"></i>';
+                titleEl.innerText = "¡Gran Desempeño! 🥈";
+                subtitleEl.innerText = "Excelente nivel de concordancia y cumplimiento ético operativo.";
+            } else {
+                trophyContainer.innerHTML = '<i class="fa-solid fa-circle-info text-7xl text-blue-500"></i>';
+                titleEl.innerText = "Buen Esfuerzo ⚡";
+                subtitleEl.innerText = "Un repaso rápido a las políticas del Pasaporte les ayudará a blindar la operación.";
+            }
+            
+            let timelineHtml = "";
+            answersHistory.forEach((item, index) => {
+                const icon = item.isCorrect ? '<i class="fa-solid fa-circle-check text-green-500 text-lg"></i>' : '<i class="fa-solid fa-circle-xmark text-red-500 text-lg"></i>';
+                timelineHtml += `
+                    <div class="flex justify-between items-center bg-slate-50 p-3 rounded-lg border border-slate-100 text-xs">
+                        <span class="font-bold text-navy-dark">Caso ${index+1}: ${item.title}</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] uppercase font-bold text-slate-400">Voto: ${item.userAnswer}</span>
+                            ${icon}
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('casesTimeline').innerHTML = timelineHtml;
+            
+            saveToLeaderboard();
+        }
+
+        function saveToLeaderboard() {
+            let leaderboard = JSON.parse(localStorage.getItem('expo_leaderboard')) || [];
+            
+            const existingIndex = leaderboard.findIndex(item => item.name === teamName);
+            if (existingIndex !== -1) {
+                leaderboard[existingIndex].score = score;
+                leaderboard[existingIndex].accuracy = Math.round((hits / cases.length) * 100);
+            } else {
+                leaderboard.push({
+                    name: teamName,
+                    score: score,
+                    accuracy: Math.round((hits / cases.length) * 100)
+                });
+            }
+            
+            leaderboard.sort((a, b) => b.score - a.score);
+            localStorage.setItem('expo_leaderboard', JSON.stringify(leaderboard));
+            
+            renderLeaderboard();
+        }
+
+        function renderLeaderboard() {
+            const leaderboard = JSON.parse(localStorage.getItem('expo_leaderboard')) || [];
+            let listHtml = "";
+            
+            if (leaderboard.length === 0) {
+                listHtml = `<p class="text-xs text-slate-400 text-center italic py-2">Ningún equipo registrado aún.</p>`;
+            } else {
+                leaderboard.forEach((item, index) => {
+                    let medal = "";
+                    if (index === 0) medal = "🥇 ";
+                    else if (index === 1) medal = "🥈 ";
+                    else if (index === 2) medal = "🥉 ";
+                    else medal = `${index + 1}. `;
+                    
+                    listHtml += `
+                        <div class="flex justify-between items-center text-xs py-2 border-b border-slate-200">
+                            <span class="font-bold text-navy-dark">${medal}${item.name}</span>
+                            <div class="flex gap-4 font-bold text-slate-500">
+                                <span>${item.accuracy}% Efic.</span>
+                                <span class="text-orange">${item.score} pts</span>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            document.getElementById('leaderboardList').innerHTML = listHtml;
+        }
+
+        function clearLeaderboard() {
+            localStorage.removeItem('expo_leaderboard');
+            renderLeaderboard();
+        }
+
+        function resetToLobby() {
+            document.getElementById('teamNameInput').value = "";
+            document.getElementById('endScreen').classList.add('hidden');
+            document.getElementById('lobbyScreen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
